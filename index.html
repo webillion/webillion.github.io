@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daiki Yamamoto Portfolio | Creative Technologist</title>
+    <meta name="description" content="神奈川県を拠点に活動するクリエイティブ・テクノロジスト、山本大貴（Daiki Yamamoto）のポートフォリオサイト。ノーコードの限界を突破するウェブ体験を設計します。">
+    <meta name="keywords" content="Daiki Yamamoto, 山本大貴, クリエイティブテクノロジスト, ウェブ制作, GSAP, Tailwind CSS, ポートフォリオ">
+    
+    <meta property="og:title" content="Daiki Yamamoto Portfolio">
+    <meta property="og:description" content="ノーコードの限界を突破するクリエイティブ・テクノロジストのポートフォリオ">
+    <meta property="og:type" content="website">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg-color: #020204;
+            --accent-blue: #3b82f6;
+            --accent-purple: #9333ea;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        .cyber-grid {
+            position: fixed; inset: 0; z-index: -2;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+        }
+
+        #mouse-light {
+            position: fixed; top: 0; left: 0;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(147, 51, 234, 0.05) 40%, transparent 60%);
+            filter: blur(80px); border-radius: 50%;
+            pointer-events: none; z-index: -1;
+            transform: translate(-50%, -50%); mix-blend-mode: screen; will-change: transform;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+        
+        .tech-border-b {
+            position: relative;
+        }
+        .tech-border-b::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="cyber-grid" aria-hidden="true"></div>
+    <div id="mouse-light" aria-hidden="true"></div>
+
+    <div class="fixed top-5 left-5 w-8 h-8 border-t-2 border-l-2 border-blue-500/50 z-50 pointer-events-none" aria-hidden="true"></div>
+    <div class="fixed top-5 right-5 w-8 h-8 border-t-2 border-r-2 border-purple-500/50 z-50 pointer-events-none" aria-hidden="true"></div>
+    <div class="fixed bottom-5 left-5 w-8 h-8 border-b-2 border-l-2 border-blue-500/50 z-50 pointer-events-none" aria-hidden="true"></div>
+    <div class="fixed bottom-5 right-5 w-8 h-8 border-b-2 border-r-2 border-purple-500/50 z-50 pointer-events-none" aria-hidden="true"></div>
+
+    <header class="fixed w-full p-6 z-40 mix-blend-difference flex justify-between items-center font-mono text-sm">
+        <div class="tracking-widest" aria-label="System status">SYSTEM.STATUS: <span class="text-green-400 animate-pulse">ONLINE</span></div>
+        <nav aria-label="Main Navigation">
+            <ul class="flex space-x-8 text-gray-400">
+                <li><a href="#about" class="hover:text-blue-400 transition matrix-nav" data-value="/ABOUT">/ABOUT</a></li>
+                <li><a href="#skills" class="hover:text-blue-400 transition matrix-nav" data-value="/SKILLS">/SKILLS</a></li>
+                <li><a href="#contact" class="hover:text-blue-400 transition matrix-nav" data-value="/CONTACT">/CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="h-screen flex items-center justify-center relative px-6">
+            <div class="text-center z-10">
+                <p class="font-mono text-blue-400 mb-4 tracking-[0.2em] text-sm hero-elem">INITIALIZING...</p>
+                <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-2 hero-name">
+                    DAIKI <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">YAMAMTO</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 font-mono hero-elem">
+                    &lt;Creative Technologist /&gt;
+                </p>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 font-mono text-xs text-gray-500 flex flex-col items-center gap-2 animate-bounce">
+                <span>SCROLL TO DECODE</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </div>
+        </section>
+
+        <section id="about" class="py-32 px-6 relative">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold mb-16 font-mono tech-border-b pb-4 inline-block decode-text" data-text="> ABOUT_ME">
+                    > XXXXX_XX
+                </h2>
+                <div class="grid md:grid-cols-5 gap-12 items-center">
+                    <div class="md:col-span-2 relative group">
+                        <div class="aspect-square rounded-2xl overflow-hidden relative z-10 glass-panel p-2">
+                            <img src="self_introduction_image.PNG" alt="山本大輝の近影 - クリエイティブ・テクノロジスト" class="w-full h-full object-cover rounded-xl shadow-2xl">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                                <svg class="w-full h-full text-blue-300/10 animate-spin-slow" fill="none" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="0.1" stroke-dasharray="2 2"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 bg-blue-500/20 blur-3xl -z-10 group-hover:bg-purple-500/30 transition-all duration-700"></div>
+                    </div>
+                    <div class="md:col-span-3 space-y-6 text-gray-300 leading-relaxed about-text-block opacity-0 translate-y-10">
+                        <div class="text-lg">
+                            <p>神奈川県を拠点に活動するクリエイティブ・テクノロジスト。</p>
+                            <p><strong class="text-blue-400">「ノーコードの限界を突破する」</strong>を信念に、コードによる緻密な制御と生成AIを用いた、没入感のあるウェブ体験を設計します。</p>
+                        </div>
+                        <p>
+                            デザインとエンジニアリングの境界線を溶かし、ただ情報を見るだけでなく、"体験する"ためのインターフェースを構築することに情熱を注いでいます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-32 px-6 relative bg-black/50">
+             <div class="max-w-5xl mx-auto">
+                <h2 class="text-4xl font-bold mb-16 font-mono tech-border-b pb-4 inline-block decode-text" data-text="> TECH_STACK">
+                    > XXXXX_XXXXX
+                </h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 font-mono text-sm">
+                    <article class="glass-panel p-6 rounded-xl skill-card opacity-0">
+                        <div class="text-blue-400 mb-4 text-2xl" aria-hidden="true"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
+                        <h3 class="font-bold mb-2">仕事</h3>
+                        <ul class="text-gray-400 space-y-1">
+                            <li>10年以上IT部門に従事</li>
+                            <li>社内ヘルプデスク経験</li>
+                            <li>PC・プリンタの購買経験</li>
+                            <li>社内ウェブサイト運用</li>
+                        </ul>
+                    </article>
+                    <article class="glass-panel p-6 rounded-xl skill-card opacity-0">
+                        <div class="text-purple-400 mb-4 text-2xl" aria-hidden="true"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg></div>
+                        <h3 class="font-bold mb-2">主な資格</h3>
+                        <ul class="text-gray-400 space-y-1">
+                            <li>VBA with Excel</li>
+                            <li>VBA Excelスタンダード取得</li>
+                        </ul>
+                    </article>
+                     <article class="glass-panel p-6 rounded-xl skill-card opacity-0">
+                        <div class="text-green-400 mb-4 text-2xl" aria-hidden="true"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg></div>
+                        <h3 class="font-bold mb-2">趣味</h3>
+                        <ul class="text-gray-400 space-y-1">
+                            <li>囲碁 アマ初段</li>
+                            <li>読書 主にビジネス書</li>
+                        </ul>
+                    </article>
+                     <article class="glass-panel p-6 rounded-xl skill-card opacity-0">
+                        <div class="text-blue-400 mb-4 text-2xl" aria-hidden="true"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg></div>
+                        <h3 class="font-bold mb-2">近況</h3>
+                        <ul class="text-gray-400 space-y-1">
+                            <li>ゲーム制作に向け PC新調</li>
+                            <li>Unityでゲームを開発中</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-32 px-6 relative text-center">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-4xl font-bold mb-8 font-mono decode-text" data-text="> INITIALIZE_CONTACT">
+                    > XXXXXXXXX_XXXX
+                </h2>
+                <p class="text-gray-400 mb-12">
+                    新しいプロジェクトのご相談などお気軽にご連絡ください。
+                </p>
+                <a href="mailto:contact@example.com" class="relative inline-flex group items-center justify-center px-8 py-4 font-mono font-bold text-white transition-all duration-300 bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none overflow-hidden" aria-label="お問い合わせメールを送る">
+                    <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10"></span>
+                    <span class="relative flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></path></svg>
+                        SEND_TRANSMISSION
+                    </span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-8 text-center text-gray-600 font-mono text-xs border-t border-white/5">
+        <p>© 2025 DAIKI YAMAMTO. SYSTEM DESIGNED WITH GSAP & TAILWIND.</p>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+        window.addEventListener('load', () => {
+            const light = document.getElementById('mouse-light');
+            gsap.set(light, {xPercent: -50, yPercent: -50});
+            window.addEventListener('mousemove', (e) => {
+                gsap.to(light, { x: e.clientX, y: e.clientY, duration: 0.8, ease: "power2.out" });
+            });
+
+            const heroTl = gsap.timeline();
+            heroTl.from(".hero-name", { duration: 1.5, y: 50, opacity: 0, ease: "power4.out", skewY: 5 }, 0.5)
+                  .from(".hero-elem", { duration: 1, y: 20, opacity: 0, stagger: 0.2, ease: "power3.out" }, 0.8);
+
+            gsap.utils.toArray(".decode-text").forEach(heading => {
+                ScrollTrigger.create({
+                    trigger: heading,
+                    start: "top 80%",
+                    onEnter: () => {
+                        gsap.to(heading, {
+                            duration: 1.5,
+                            text: { value: heading.dataset.text, delimiter: "" },
+                            ease: "none"
+                        });
+                    }
+                });
+            });
+
+            // マトリックスエフェクト
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/?#$@";
+            document.querySelectorAll('.matrix-nav').forEach(el => {
+                let interval = null;
+                el.onmouseover = event => {
+                    let iteration = 0;
+                    clearInterval(interval);
+                    
+                    interval = setInterval(() => {
+                        event.target.innerText = event.target.innerText
+                            .split("")
+                            .map((letter, index) => {
+                                if(index < iteration) {
+                                    return event.target.dataset.value[index];
+                                }
+                                return letters[Math.floor(Math.random() * 41)]
+                            })
+                            .join("");
+                        
+                        if(iteration >= event.target.dataset.value.length){ 
+                            clearInterval(interval);
+                        }
+                        iteration += 1 / 3;
+                    }, 30);
+                }
+            });
+
+            gsap.to(".about-text-block", {
+                scrollTrigger: { trigger: "#about", start: "top 60%" },
+                y: 0, opacity: 1, duration: 1, ease: "power3.out"
+            });
+
+            gsap.to(".skill-card", {
+                scrollTrigger: { trigger: "#skills", start: "top 60%" },
+                y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "back.out(1.5)"
+            });
+
+            gsap.to(".skill-card", {
+                y: "-=10", duration: 2, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: { each: 0.2, from: "random" }
+            });
+        });
+    </script>
+</body>
+</html>
